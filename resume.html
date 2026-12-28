@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Magapati Surya Sathwik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent-cyan: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-blue: #3b82f6;
+            --line-color: rgba(56, 189, 248, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.55;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        /* Top Action Bar */
+        .action-bar {
+            max-width: 860px;
+            margin: 0 auto 1.5rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+        }
+
+        .btn-outline {
+            background: var(--surface-color);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Resume Page Container */
+        .resume-paper {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 3rem 3.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        /* Header */
+        .resume-header {
+            text-align: center;
+            border-bottom: 2px solid var(--line-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .resume-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-links a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .contact-links a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .contact-sep {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Section Formatting */
+        .resume-section {
+            margin-bottom: 1.6rem;
+        }
+
+        .section-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-body {
+            color: #e2e8f0;
+            font-size: 0.92rem;
+        }
+
+        /* Items layout */
+        .item-group {
+            margin-bottom: 1rem;
+        }
+
+        .item-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #ffffff;
+        }
+
+        .item-title a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .item-title a:hover {
+            color: var(--accent-cyan);
+            text-decoration: underline;
+        }
+
+        .item-subtitle {
+            font-weight: 500;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .item-date {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .item-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .item-link:hover {
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        /* Bullet lists */
+        .resume-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 0.35rem;
+        }
+
+        .resume-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.35rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .resume-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0.25rem;
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.4rem;
+        }
+
+        .skill-row {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .skill-category {
+            font-weight: 600;
+            color: #ffffff;
+            margin-right: 0.4rem;
+        }
+
+        .cert-list, .achieve-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cert-list li, .achieve-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.35rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .cert-list li::before, .achieve-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0.15rem;
+            color: var(--accent-cyan);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .resume-paper {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0.5in !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+                color: #111827 !important;
+            }
+
+            .resume-name {
+                background: none !important;
+                -webkit-text-fill-color: #000000 !important;
+                color: #000000 !important;
+            }
+
+            .section-heading {
+                color: #0369a1 !important;
+                border-bottom: 1px solid #0369a1 !important;
+            }
+
+            .item-title, .skill-category {
+                color: #0f172a !important;
+            }
+
+            .resume-list li, .cert-list li, .achieve-list li, .skill-row, .section-body {
+                color: #334155 !important;
+            }
+
+            .contact-links a, .item-link {
+                color: #0284c7 !important;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .resume-paper {
+                padding: 1.5rem;
+            }
+
+            .resume-name {
+                font-size: 1.75rem;
+            }
+
+            .item-header {
+                flex-direction: column;
+                gap: 0.15rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="action-bar">
+        <a href="index.html" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+        <div class="action-btns">
+            <button onclick="window.print()" class="btn btn-outline">
+                <i class="fas fa-print"></i> Print / Save PDF
+            </button>
+            <a href="Magapati_Surya_Sathwik_w (3).docx" download class="btn btn-primary">
+                <i class="fas fa-download"></i> Download .DOCX
+            </a>
+        </div>
+    </div>
+
+    <div class="resume-paper">
+        <!-- Header -->
+        <header class="resume-header">
+            <h1 class="resume-name">Magapati Surya Sathwik</h1>
+            <div class="contact-links">
+                <a href="mailto:suryasathwikm@gmail.com"><i class="fas fa-envelope"></i> suryasathwikm@gmail.com</a>
+                <span class="contact-sep">|</span>
+                <span><i class="fas fa-phone"></i> +91 9493545176</span>
+                <span class="contact-sep">|</span>
+                <span><i class="fas fa-map-marker-alt"></i> Visakhapatnam, India</span>
+            </div>
+            <div class="contact-links" style="margin-top: 0.5rem;">
+                <a href="https://linkedin.com/in/surya-sathwik-magapati-655451279" target="_blank"><i class="fab fa-linkedin"></i> linkedin.com/in/surya-sathwik-magapati-655451279</a>
+                <span class="contact-sep">|</span>
+                <a href="https://github.com/surya-20066" target="_blank"><i class="fab fa-github"></i> github.com/surya-20066</a>
+                <span class="contact-sep">|</span>
+                <a href="https://portfolio-two-blue-mvs5zb0zs5.vercel.app/" target="_blank"><i class="fas fa-globe"></i> Portfolio</a>
+            </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="resume-section">
+            <h2 class="section-heading"><i class="fas fa-user"></i> Summary</h2>
+            <div class="section-body">
+                Software developer with around 1+ years of experience in AI integrated application development, building Python and Java services that power intelligent features. Delivered AI driven prototypes during internship at Xscade Technologies, contributing to a product used by dozens of internal users. Recognized in the top 10% of GATE candidates and as a finalist in the OpenAI × NxtWave Buildathon, demonstrating strong problem solving and collaborative delivery.
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="resume-section">
+            <h2 class="section-heading"><i class="fas fa-graduation-cap"></i> Education</h2>
+            
+            <div class="item-group">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">Vignan's Institute of Information Technology</span>, <span class="item-subtitle">Visakhapatnam</span>
+                    </div>
+                    <span class="item-date">Jun 2023 - Present</span>
+                </div>
+                <div style="font-size: 0.9rem; color: #cbd5e1;">B.Tech &bull; <strong>CGPA: 8.7</strong></div>
+            </div>
+
+            <div class="item-group" style="margin-top: 0.75rem;">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">Sri Chaitanya Junior College</span>, <span class="item-subtitle">Visakhapatnam</span>
+                    </div>
+                    <span class="item-date">Jun 2021 - Jun 2023</span>
+                </div>
+                <div style="font-size: 0.9rem; color: #cbd5e1;">Intermediate &bull; <strong>88%</strong></div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="resume-section">
+            <h2 class="section-heading"><i class="fas fa-code"></i> Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-row"><span class="skill-category">Programming:</span> Python, Java, C, Data Structures, Object Oriented Programming, Algorithms</div>
+                <div class="skill-row"><span class="skill-category">Core CS:</span> Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks</div>
+                <div class="skill-row"><span class="skill-category">Web Development:</span> HTML, CSS, JavaScript</div>
+                <div class="skill-row"><span class="skill-category">Databases:</span> MySQL, PostgreSQL</div>
+                <div class="skill-row"><span class="skill-category">Tools:</span> Git, GitHub, VS Code, Oracle</div>
+                <div class="skill-row"><span class="skill-category">Soft Skills:</span> Problem Solving, Communication, Teamwork, Decision-making</div>
+            </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="resume-section">
+            <h2 class="section-heading"><i class="fas fa-briefcase"></i> Work Experience</h2>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">Xscade Technologies</span> — <span class="item-subtitle">Applied AI Software Development Intern</span>
+                    </div>
+                    <span class="item-date">Mar 2026 – Aug 2026</span>
+                </div>
+                <ul class="resume-list">
+                    <li>Led feature development cycles, performed code reviews, and debugged production issues for AI enhanced user flows, coordinating with product owners to ensure customer centric outcomes and fostering a growth mindset culture within a 5 member agile team.</li>
+                </ul>
+            </div>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">VaultOfCodes</span> — <span class="item-subtitle">Web Development Intern</span>
+                    </div>
+                    <span class="item-date">Aug 2025 - Sep 2025</span>
+                </div>
+                <ul class="resume-list">
+                    <li>Engineered 12 responsive UI components with vanilla JavaScript, HTML5, and CSS3, collaborating with UX designers to iterate prototypes, resulting in a 25% increase in user engagement measured via session duration.</li>
+                    <li>Optimized cross browser compatibility across Chrome, Firefox, and Safari, reducing layout defects by 40% through systematic testing and automated linting, and documented best practices for the development team.</li>
+                </ul>
+            </div>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">Elevate Labs</span> — <span class="item-subtitle">Database Intern</span>
+                    </div>
+                    <span class="item-date">Jun 2025 - Jul 2025</span>
+                </div>
+                <ul class="resume-list">
+                    <li>Designed and normalized a Student GPA Management System using PostgreSQL, collaborating with academic stakeholders to capture requirements.</li>
+                    <li>Optimized complex SQL queries, reducing report generation time by 45% and employing indexing strategies that improved data retrieval throughput, demonstrating strong problem solving and communication of performance metrics to the team.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="resume-section">
+            <h2 class="section-heading"><i class="fas fa-project-diagram"></i> Projects</h2>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <span class="item-title">AI Specialist Hub</span>
+                    <a href="https://ai-specialist-hub.vercel.app" target="_blank" class="item-link"><i class="fas fa-external-link-alt"></i> ai-specialist-hub.vercel.app</a>
+                </div>
+                <ul class="resume-list">
+                    <li>Developed a multi-domain AI assistant integrating Law, Medical, Education &amp; Coding specialists with domain-specific responses APIs.</li>
+                    <li><strong>Tools:</strong> Python, Flask, JavaScript, HTML/CSS, OpenRouter API.</li>
+                </ul>
+            </div>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <span class="item-title">Hotel Ocean Blue — Luxury Hotel Web Application</span>
+                    <a href="https://ocean-blue-ashen.vercel.app" target="_blank" class="item-link"><i class="fas fa-external-link-alt"></i> ocean-blue-ashen.vercel.app</a>
+                </div>
+                <ul class="resume-list">
+                    <li>Developed a fully responsive luxury hotel website with room listings and booking interface.</li>
+                    <li><strong>Tools:</strong> HTML, CSS, JavaScript.</li>
+                </ul>
+            </div>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <span class="item-title">MedBud — Medical Assistance Platform</span>
+                    <a href="https://medbud-ss-oy23.vercel.app" target="_blank" class="item-link"><i class="fas fa-external-link-alt"></i> medbud-ss-oy23.vercel.app</a>
+                </div>
+                <ul class="resume-list">
+                    <li>Medical assistance system with queue-based request handling and multilingual AI integration. Implemented authentication for broader accessibility.</li>
+                    <li><strong>Tools:</strong> Python, Queue Architecture, Multilingual AI APIs.</li>
+                </ul>
+            </div>
+
+            <div class="item-group">
+                <div class="item-header">
+                    <span class="item-title">Student GPA Grade Management System</span>
+                    <a href="https://students-grade-mu.vercel.app" target="_blank" class="item-link"><i class="fas fa-external-link-alt"></i> students-grade-mu.vercel.app</a>
+                </div>
+                <ul class="resume-list">
+                    <li>SQL-based academic record system for efficient grade tracking and management with optimized query performance.</li>
+                    <li><strong>Tools:</strong> SQL, MySQL.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="resume-section">
+            <h2 class="section-heading"><i class="fas fa-certificate"></i> Certifications</h2>
+            <ul class="cert-list">
+                <li><strong>Web Design (HTML, CSS, JS):</strong> Infosys Springboard</li>
+                <li><strong>NPTEL:</strong> DAA &amp; Java</li>
+                <li><strong>SQL Certification:</strong> IBM</li>
+                <li><strong>Data Structures using C:</strong> Udemy</li>
+                <li><strong>Python Essentials:</strong> Cisco Networking Academy</li>
+            </ul>
+        </section>
+
+        <!-- Achievements -->
+        <section class="resume-section" style="margin-bottom: 0;">
+            <h2 class="section-heading"><i class="fas fa-trophy"></i> Achievements</h2>
+            <ul class="achieve-list">
+                <li><strong>GATE 2026:</strong> Top 10% nationwide, AIR 15384</li>
+                <li><strong>NSRIT Startup Ideation:</strong> 1st Place</li>
+                <li><strong>24-Hour Hackathon:</strong> Top 15</li>
+                <li><strong>OpenAI × NxtWave Buildathon:</strong> Finalist</li>
+            </ul>
+        </section>
+    </div>
+
+</body>
+
+</html>
